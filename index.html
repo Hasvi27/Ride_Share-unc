@@ -15,6 +15,19 @@
   .guide-item ul, .guide-item ol { padding-left: 22px; }
   .guide-item p, .guide-item li { line-height: 1.6; }
 </style>
+<style>
+  .summary { border-left: 4px solid var(--accent); background: var(--tint); padding: 14px 18px; border-radius: 8px; margin: 16px 0; }
+  .summary strong { display: block; margin-bottom: 6px; color: var(--ink); }
+  .chart { margin: 18px 0; }
+  .chart h4 { margin: 0 0 8px; }
+  .chart .bar-row { display: grid; grid-template-columns: minmax(0, 1fr) 2fr auto; gap: 12px; align-items: center; margin: 8px 0; }
+  .chart .bar-label { font-size: 0.95rem; }
+  .chart .bar-track { display: block; background: var(--tint); border: 1px solid var(--line); border-radius: 999px; height: 12px; overflow: hidden; }
+  .chart .bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .chart .bar-val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4.5em; text-align: right; }
+  .chart .src { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 560px) { .chart .bar-row { grid-template-columns: 1fr auto; } .chart .bar-track { grid-column: 1 / -1; grid-row: 2; } }
+</style>
 </head>
 <body>
 
@@ -68,6 +81,7 @@
   </section>
 <section id="problem" class="wrap band" aria-labelledby="chal-title">
     <h2 id="chal-title" class="sec-title">The challenge in five answers</h2>
+<div class="summary"><strong>Summary</strong>Students without cars need to see who else is traveling at the same time. Cost is why it matters, but timing and not knowing who is going are what stop most matches.</div>
     <ol class="alts">
       <li><h3>1. What problem should the client solve?</h3><p>Students without cars need to see who else is traveling at the same time, without having to ask around. Cost is why it matters. Timing and not knowing who is going are what stop a match.</p></li>
       <li><h3>2. What evidence supports that?</h3><p>85.5% (71 of 83) have tried to find a shared ride. 60.2% (50 of 83) skipped or changed a trip because of cost. Among 64 students who named barriers, 56.3% cited mismatched timing and 51.6% cited schedules not lining up. 91.9% (68 of 74) asked friends directly, and 37.5% (24 of 64) did not know who else was going.</p></li>
@@ -97,6 +111,18 @@
   </section>
 <section id="research" class="wrap band" aria-labelledby="r-title">
     <h2 id="r-title" class="sec-title">R: Research and insight</h2>
+<div class="chart"><h4>Survey results (83 respondents unless noted)</h4>
+<div class="bar-row"><span class="bar-label">Tried to find a shared ride</span><span class="bar-track"><span class="bar-fill" style="width:85.5%"></span></span><span class="bar-val">85.5%</span></div>
+<div class="bar-row"><span class="bar-label">Skipped or changed a trip because of cost</span><span class="bar-track"><span class="bar-fill" style="width:60.2%"></span></span><span class="bar-val">60.2%</span></div>
+<div class="bar-row"><span class="bar-label">Have no car in Chapel Hill</span><span class="bar-track"><span class="bar-fill" style="width:44.6%"></span></span><span class="bar-val">44.6%</span></div>
+<div class="bar-row"><span class="bar-label">Skipped a class or meeting to go off campus</span><span class="bar-track"><span class="bar-fill" style="width:36.1%"></span></span><span class="bar-val">36.1%</span></div>
+<div class="bar-row"><span class="bar-label">Asked friends directly (of 74)</span><span class="bar-track"><span class="bar-fill" style="width:91.9%"></span></span><span class="bar-val">91.9%</span></div>
+<div class="bar-row"><span class="bar-label">Cited mismatched timing (of 64)</span><span class="bar-track"><span class="bar-fill" style="width:56.3%"></span></span><span class="bar-val">56.3%</span></div>
+<div class="bar-row"><span class="bar-label">Cited schedules not lining up (of 64)</span><span class="bar-track"><span class="bar-fill" style="width:51.6%"></span></span><span class="bar-val">51.6%</span></div>
+<div class="bar-row"><span class="bar-label">Did not know who else was going (of 64)</span><span class="bar-track"><span class="bar-fill" style="width:37.5%"></span></span><span class="bar-val">37.5%</span></div>
+<p class="src">Counts are from the survey summary on this page. The 60.2% figure is pending verification against the raw responses.</p>
+</div>
+<div class="summary"><strong>Summary</strong>Most students have looked for a shared ride. Cost changed or cancelled trips for 50 of 83 respondents. Timing and schedules are the main barriers, and most students ask friends first.</div>
     <p class="lede-sm">Three insights, each with evidence, the insight, and why it matters.</p>
     <ol class="alts">
       <li><h3>Cost and trip trade-offs</h3>
@@ -165,6 +191,7 @@
   </section>
 <section id="ideate" id="ideation" class="wrap band" aria-labelledby="i-title">
     <h2 id="i-title" class="sec-title">I: Ideate</h2>
+<div class="summary"><strong>Summary</strong>Four options were compared. We chose the ride board with departure windows, because it addresses timing and cost directly.</div>
     <p class="lede-sm">We generated four meaningfully different alternatives before choosing one.</p>
     <table class="data">
       <thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Status</th></tr></thead>
@@ -178,6 +205,7 @@
   </section>
 <section id="curate" class="wrap band" aria-labelledby="c-title">
     <h2 id="c-title" class="sec-title">C: Curate and decide</h2>
+<div class="summary"><strong>Summary</strong>The ride board beat three alternatives on the criteria above. Round 1 and round 2 tested the prototype with 10 students each.</div>
     <p class="lede-sm">Criteria for choosing: desirability, feasibility, viability, impact, risk, and human plus AI fit. The main risk for Option A is that students will not move beyond their existing connections.</p>
     <h3 class="sec-sub">Before building, we recorded a probability estimate</h3>
     <p class="quote">45% probability that this solution will meaningfully improve the desired outcome.</p>
@@ -218,7 +246,13 @@
         <tr><td>Correctly understand fare splitting</td><td>8 of 10</td></tr>
       </tbody>
     </table>
-    <h4>What participants said</h4>
+    <div class="chart"><h4>Round 1: successful participants (of 10)</h4>
+<div class="bar-row"><span class="bar-label">Find an available trip</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="bar-val">9 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Post a trip</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Understand the ride request process</span><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-val">7 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Correctly understand fare splitting</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8 of 10</span></div>
+</div>
+<h4>What participants said</h4>
     <ul>
       <li>Student 1: "I like the idea, but I would want to see when the other person is leaving before requesting a ride."</li>
       <li>Student 2: "It is pretty straightforward. I would probably use this for airport trips."</li>
@@ -255,10 +289,18 @@
         <tr><td>Would prefer to talk before accepting a ride</td><td>7</td></tr>
       </tbody>
     </table>
-    <p>Students are interested in the concept, but interest alone does not show they will adopt it. Trust and coordination are still the main barriers. Before a larger pilot, the next version needs stronger student verification, clearer request statuses, and privacy controls.</p>
+    <div class="chart"><h4>Round 2: students who agreed (of 10)</h4>
+<div class="bar-row"><span class="bar-label">Would consider using the platform</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Want student verification</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="bar-val">9 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Want departure time before requesting</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">10 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Want exact pickup hidden at first</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8 of 10</span></div>
+<div class="bar-row"><span class="bar-label">Prefer to talk before accepting</span><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-val">7 of 10</span></div>
+</div>
+<p>Students are interested in the concept, but interest alone does not show they will adopt it. Trust and coordination are still the main barriers. Before a larger pilot, the next version needs stronger student verification, clearer request statuses, and privacy controls.</p>
   </section>
 <section id="evaluate" class="wrap band" aria-labelledby="e-title">
     <h2 id="e-title" class="sec-title">E: Evaluate and edit</h2>
+<div class="summary"><strong>Summary</strong>Decision: continue. The probability moved from 45% to 50%. Testing and the pilot plan are below.</div>
     <p class="lede-sm">We expected students to struggle mainly with cost and not knowing who else was traveling, and to rely on group chats and apps. Here is what we saw and what we changed.</p>
     <dl class="kv">
       <div><dt>We expected</dt><dd>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</dd></div>
@@ -330,6 +372,7 @@
   </section>
 <section id="implementation" class="wrap band" aria-labelledby="impl-title">
     <h2 id="impl-title" class="sec-title">Implementation brief</h2>
+<div class="summary"><strong>Summary</strong>Projected pilot budget: $1,084.45 for 12 months, covering hosting, database, email, domain, marketing, security review, and 15% contingency. Nothing has been spent and no vendor quotes have been received.</div>
     <p class="lede-sm">A one-page brief for the client. Owner, cost, and metrics are proposals based on our survey and public sources, for the team to confirm.</p>
     <dl class="kv">
       <div><dt>What</dt><dd>Continue the Ride Share prototype: a free, unc.edu-gated board for trips with departure windows and fare splits for 2 to 4 riders, with peer coordination.</dd></div>
@@ -412,7 +455,17 @@
         <tr><td><b>Total operating budget</b></td><td></td><td><b>$1,084.45</b></td></tr>
       </tbody>
     </table>
-    <p class="fine">Hosting is priced at Netlify's Personal plan, which is $9 a month. Netlify also has a free plan with usage limits. Assumptions: three student founders run the project, with no salaries during the pilot; no advertising revenue, commissions, or payment processing; hosting and database costs reviewed monthly.</p>
+    <div class="chart"><h4>Projected pilot budget by line (annual, $)</h4>
+<div class="bar-row"><span class="bar-label">Website hosting</span><span class="bar-track"><span class="bar-fill" style="width:36%"></span></span><span class="bar-val">$108</span></div>
+<div class="bar-row"><span class="bar-label">Database and storage</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">$300</span></div>
+<div class="bar-row"><span class="bar-label">Email notifications</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bar-val">$120</span></div>
+<div class="bar-row"><span class="bar-label">Domain</span><span class="bar-track"><span class="bar-fill" style="width:5%"></span></span><span class="bar-val">$15</span></div>
+<div class="bar-row"><span class="bar-label">Marketing and outreach</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-val">$100</span></div>
+<div class="bar-row"><span class="bar-label">Security and technical review</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">$300</span></div>
+<div class="bar-row"><span class="bar-label">Contingency (15%)</span><span class="bar-track"><span class="bar-fill" style="width:47.2%"></span></span><span class="bar-val">$141.45</span></div>
+<p class="src">Total projected: $1,084.45. Bars are scaled to $300. Hosting is priced at Netlify's Personal plan ($9 a month).</p>
+</div>
+<p class="fine">Hosting is priced at Netlify's Personal plan, which is $9 a month. Netlify also has a free plan with usage limits. Assumptions: three student founders run the project, with no salaries during the pilot; no advertising revenue, commissions, or payment processing; hosting and database costs reviewed monthly.</p>
     <dl class="kv">
       <div><dt>Projected revenue</dt><dd>$0</dd></div>
       <div><dt>Operating expenses</dt><dd>$943</dd></div>
