@@ -24,13 +24,14 @@
   <div class="wrap bar">
     <a class="brand" href="index.html">Ride Share</a>
     <nav aria-label="Main">
-      <a href="#problem">Problem</a>
-      <a href="#research">Research</a>
-      <a href="#ideation">Ideation</a>
-      <a href="#curate">Curate</a>
-      <a href="#evaluate">Evaluate</a>
-      <a href="#implementation">Implementation</a>
-      <a href="#prototype">Prototype</a>
+      <a href="#problem">1 Problem</a>
+      <a href="#research">2 Research</a>
+      <a href="#profile">3 User profile</a>
+      <a href="#hmw">4 How might we</a>
+      <a href="#ideate">5 Ideate</a>
+      <a href="#curate">6 Curate</a>
+      <a href="#evaluate">7 Evaluate</a>
+      <a href="#prototype">8 Prototype</a>
       <a href="#guide">Guide</a>
     </nav>
   </div>
@@ -112,7 +113,57 @@
         <p><b>Why it matters:</b> Showing trusted peers on the same route, without relying on DMs or buried group posts, is key to filling seats.</p></li>
     </ol>
   </section>
-<section id="ideation" class="wrap band" aria-labelledby="i-title">
+<section id="profile" class="wrap band" aria-labelledby="profile-title">
+    <h2 id="profile-title" class="sec-title">User profile</h2>
+    <dl class="kv">
+      <div>
+        <dt>Demographic</dt>
+        <dd>
+          UNC students who regularly need to travel off campus, conveniently and cheaply.
+          <ul>
+            <li>All students, across genders, freshman through senior.</li>
+            <li>Underclassmen are the most likely to lack a car on campus, so they are the core group.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Psychographic</dt>
+        <dd>
+          Hypothesis: students are willing to ride with someone new when they see other UNC students on the board, a clear price, and a fixed meeting spot. Trust and low effort matter more than speed.
+        </dd>
+      </div>
+    </dl>
+  </section>
+<section class="wrap band" aria-labelledby="journey-title">
+    <h2 id="journey-title" class="sec-title">User journey</h2>
+    <p class="lede-sm">A UNC student without a car travels to RDU Airport for Thanksgiving break and wants to split an Uber or Lyft fare with students heading the same way.</p>
+    <ol class="journey">
+      <li><h3>Need</h3><p>Realizes they need transportation to RDU Airport.</p></li>
+      <li><h3>Search</h3><p>Checks GroupMe, asks friends, and looks for other students traveling that day.</p></li>
+      <li><h3>Compare</h3><p>Checks Uber and Lyft prices and considers splitting the fare.</p></li>
+      <li><h3>Match</h3><p>Opens the board and finds students leaving around the same time.</p></li>
+    </ol>
+  </section>
+<section class="wrap band" aria-labelledby="empathy-title">
+    <h2 id="empathy-title" class="sec-title">Empathy map</h2>
+    <div class="empathy">
+      <div><h3>Says</h3><p>“Uber is too expensive when I’m traveling alone.” “I wish I knew who else was going to the airport.” “I’ve asked my friends, but nobody seems to be going at the same time.”</p></div>
+      <div><h3>Thinks</h3><p>“There must be other UNC students going to the same destination.” “I wonder if I can find someone with a similar departure time.” “Would I feel comfortable sharing a ride with someone I don’t know?”</p></div>
+      <div><h3>Does</h3><p>Checks GroupMe and other group chats. Messages friends about their travel plans. Compares Uber and Lyft prices. Sometimes changes or cancels plans because of transportation costs.</p></div>
+      <div><h3>Feels</h3><p>Frustrated by expensive transportation. Anxious about finding a ride at the right time. Uncertain about traveling with unfamiliar students. Relieved when someone shares the ride and the cost.</p></div>
+    </div>
+  </section>
+<section id="hmw" class="wrap band" aria-labelledby="hmw-title">
+    <h2 id="hmw-title" class="sec-title">How might we</h2>
+    <ol class="hmw">
+      <li>How might we help students find rides?</li>
+      <li>How might we make off-campus transportation cheaper for students?</li>
+      <li>How might we verify that students are actually UNC students?</li>
+      <li>How might we make trying something new feel easier and more natural than sticking to old habits?</li>
+      <li>How might we meet people where they already are instead of asking them to adopt a brand-new routine?</li>
+    </ol>
+  </section>
+<section id="ideate" id="ideation" class="wrap band" aria-labelledby="i-title">
     <h2 id="i-title" class="sec-title">I: Ideate</h2>
     <p class="lede-sm">We generated four meaningfully different alternatives before choosing one.</p>
     <table class="data">
@@ -153,35 +204,6 @@
     <h2 id="build-title" class="sec-title">Build</h2>
     <p class="lede-sm">The simplest prototype that could test our assumptions. Polish was not the goal; learning was.</p>
     <p>A web prototype called Ride Share (first named Ride Board). It includes pages for upcoming trips, posting a ride, splitting the fare among 2 to 4 riders, a Stats page with the research, and FAQs. It is free, requires a unc.edu address, and stays out of driver payments.</p>
-  </section>
-<section id="evaluate" class="wrap band" aria-labelledby="e-title">
-    <h2 id="e-title" class="sec-title">E: Evaluate and edit</h2>
-    <p class="lede-sm">We expected students to struggle mainly with cost and not knowing who else was traveling, and to rely on group chats and apps. Here is what we saw and what we changed.</p>
-    <dl class="kv">
-      <div><dt>We expected</dt><dd>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</dd></div>
-      <div><dt>We observed</dt><dd>85.5% have tried to find a shared ride and 60.2% have skipped or changed a trip due to cost. 91.9% asked friends directly rather than using GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules were the top issues, ahead of not knowing who was going, discomfort, awkward cost splitting, and buried messages.</dd></div>
-      <div><dt>We learned</dt><dd>Demand for shared rides is strong, but timing, schedule alignment, trust with non-friends, and awkward cost splitting matter as much as basic visibility. Round 2 tested the revised prototype with 10 students, and the results are in the Evaluate section.</dd></div>
-      <div><dt>So we changed</dt><dd>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Round 1 tests the prototype with at least 10 UNC students, then round 2 follows our changes (see the testing plan below). A 3 to 5 person pilot is exploratory only and does not replace round 1.</dd></div>
-    </dl>
-    <h3 class="sec-sub">Blue team: the strongest case</h3>
-    <p>Demand is strong: 85.5% have searched for a shared ride. Cost matters: 60.2% cancelled or changed plans, and 36.1% skipped classes or meetings to go off campus the cheaper way. A matching site targets the two biggest barriers, timing (56.3%) and schedules (51.6%).</p>
-    <h3 class="sec-sub">Red team: what could break</h3>
-    <p>Habit is strong: 91.9% asked friends directly. 20.3% (13 of 64) reported social discomfort in making a request, and 14.1% (9 of 64) found sharing the cost difficult. Safety, rigid plans, and car owners who park off campus were also raised. Low rider availability at the start could sink it.</p>
-    <h3 class="sec-sub">Premortem: why it might fail a year from now</h3>
-    <ol class="alts">
-      <li><h3>Students stay inside their existing connections.</h3><p>They will not coordinate with strangers through an app or website.</p></li>
-      <li><h3>Low liquidity at specific times and dates.</h3><p>Users face schedule conflicts and go back to personal rides, buses, or opt out.</p></li>
-      <li><h3>Cost splitting feels awkward.</h3><p>Students avoid the platform if splitting fares is uncomfortable.</p></li>
-    </ol>
-  </section>
-<section class="wrap band" aria-labelledby="test-plan-title">
-    <h2 id="test-plan-title" class="sec-title">Testing plan</h2>
-    <p class="lede-sm">Interviews are complete: 15 people, and they confirmed the problem. Round 1 tested the prototype with 10 students, and round 2 tested the revised version with 10 students. Both are reported in the results below.</p>
-    <dl class="kv">
-      <div><dt>Round 1</dt><dd>At least 10 UNC students. Tasks: find a trip, post a trip, request to join, explain how the fare is split, and name anything confusing.</dd></div>
-      <div><dt>Round 2</dt><dd>After changes from round 1, with another group of students. Adds one question: would you ride with someone you do not know, and what would make you comfortable (verification, safeguards)?</dd></div>
-      <div><dt>What we record</dt><dd>Number of participants, task completion, time per task, confusing features, suggestions, willingness to use the platform, and what changed between rounds and why.</dd></div>
-    </dl>
   </section>
 <section class="wrap band" aria-labelledby="results-title">
     <h2 id="results-title" class="sec-title">Testing results</h2>
@@ -235,6 +257,35 @@
     </table>
     <p>Students are interested in the concept, but interest alone does not show they will adopt it. Trust and coordination are still the main barriers. Before a larger pilot, the next version needs stronger student verification, clearer request statuses, and privacy controls.</p>
   </section>
+<section id="evaluate" class="wrap band" aria-labelledby="e-title">
+    <h2 id="e-title" class="sec-title">E: Evaluate and edit</h2>
+    <p class="lede-sm">We expected students to struggle mainly with cost and not knowing who else was traveling, and to rely on group chats and apps. Here is what we saw and what we changed.</p>
+    <dl class="kv">
+      <div><dt>We expected</dt><dd>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</dd></div>
+      <div><dt>We observed</dt><dd>85.5% have tried to find a shared ride and 60.2% have skipped or changed a trip due to cost. 91.9% asked friends directly rather than using GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules were the top issues, ahead of not knowing who was going, discomfort, awkward cost splitting, and buried messages.</dd></div>
+      <div><dt>We learned</dt><dd>Demand for shared rides is strong, but timing, schedule alignment, trust with non-friends, and awkward cost splitting matter as much as basic visibility. Round 2 tested the revised prototype with 10 students, and the results are in the Evaluate section.</dd></div>
+      <div><dt>So we changed</dt><dd>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Round 1 tests the prototype with at least 10 UNC students, then round 2 follows our changes (see the testing plan below). A 3 to 5 person pilot is exploratory only and does not replace round 1.</dd></div>
+    </dl>
+    <h3 class="sec-sub">Blue team: the strongest case</h3>
+    <p>Demand is strong: 85.5% have searched for a shared ride. Cost matters: 60.2% cancelled or changed plans, and 36.1% skipped classes or meetings to go off campus the cheaper way. A matching site targets the two biggest barriers, timing (56.3%) and schedules (51.6%).</p>
+    <h3 class="sec-sub">Red team: what could break</h3>
+    <p>Habit is strong: 91.9% asked friends directly. 20.3% (13 of 64) reported social discomfort in making a request, and 14.1% (9 of 64) found sharing the cost difficult. Safety, rigid plans, and car owners who park off campus were also raised. Low rider availability at the start could sink it.</p>
+    <h3 class="sec-sub">Premortem: why it might fail a year from now</h3>
+    <ol class="alts">
+      <li><h3>Students stay inside their existing connections.</h3><p>They will not coordinate with strangers through an app or website.</p></li>
+      <li><h3>Low liquidity at specific times and dates.</h3><p>Users face schedule conflicts and go back to personal rides, buses, or opt out.</p></li>
+      <li><h3>Cost splitting feels awkward.</h3><p>Students avoid the platform if splitting fares is uncomfortable.</p></li>
+    </ol>
+  </section>
+<section class="wrap band" aria-labelledby="test-plan-title">
+    <h2 id="test-plan-title" class="sec-title">Testing plan</h2>
+    <p class="lede-sm">Interviews are complete: 15 people, and they confirmed the problem. Round 1 tested the prototype with 10 students, and round 2 tested the revised version with 10 students. Both are reported in the results below.</p>
+    <dl class="kv">
+      <div><dt>Round 1</dt><dd>At least 10 UNC students. Tasks: find a trip, post a trip, request to join, explain how the fare is split, and name anything confusing.</dd></div>
+      <div><dt>Round 2</dt><dd>After changes from round 1, with another group of students. Adds one question: would you ride with someone you do not know, and what would make you comfortable (verification, safeguards)?</dd></div>
+      <div><dt>What we record</dt><dd>Number of participants, task completion, time per task, confusing features, suggestions, willingness to use the platform, and what changed between rounds and why.</dd></div>
+    </dl>
+  </section>
 <section class="wrap band" aria-labelledby="final-title">
     <h2 id="final-title" class="sec-title">Final decision</h2>
     <p class="lede-sm">We updated the probability after building the prototype and running round 2 testing.</p>
@@ -244,6 +295,38 @@
       <div><dt>Why it changed</dt><dd>Building the prototype clarified how fare splitting and trip sharing work. Our underlying research has not improved enough to justify a bigger jump. Coordination, trust between non-acquaintances, and scheduling still need testing.</dd></div>
       <div><dt>Recommendation</dt><dd><b>Continue.</b> The evidence supports moving forward, with the tests above before any larger claim.</dd></div>
     </dl>
+  </section>
+<section class="wrap band" aria-labelledby="eco-title">
+    <h2 id="eco-title" class="sec-title">Ecosystem map</h2>
+    <p class="lede-sm">Who is involved when a student tries to get a ride off campus today.</p>
+    <table class="data">
+      <thead>
+        <tr><th scope="col">Actor</th><th scope="col">What they do</th><th scope="col">Where Ride Share fits</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Students without cars</td><td>Need a trip, ask friends, check group chats</td><td>Post and join trips on one board</td></tr>
+        <tr><td>Friends and group chats (GroupMe, Instagram, WhatsApp)</td><td>Where most students ask first</td><td>Shows trips beyond the friend circle</td></tr>
+        <tr><td>Rideshare apps (Uber, Lyft)</td><td>Set the price students pay alone</td><td>We do not book rides; the group uses the app</td></tr>
+        <tr><td>Campus transportation and shuttles</td><td>Limited routes and hours</td><td>Not affected; a possible future partner</td></tr>
+        <tr><td>Students with cars</td><td>Sometimes drive friends</td><td>Could post trips and split the fare</td></tr>
+      </tbody>
+    </table>
+  </section>
+<section class="wrap band" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="sec-title">Features comparison</h2>
+    <table class="data compare">
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">A. Ride board</th><th scope="col">B. Group chat</th><th scope="col">C. Transit change</th><th scope="col">Uber Pool</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Departure time windows</td><td>Yes</td><td>Partly</td><td>No</td><td>No</td></tr>
+        <tr><td>Per-person cost shown before joining</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Exact pickup hidden until request</td><td>Yes</td><td>No</td><td>Not applicable</td><td>Sometimes</td></tr>
+        <tr><td>Reaches students beyond friends</td><td>Yes</td><td>Partly</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Needs a shared database</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Depends on the university acting</td><td>No</td><td>No</td><td>Yes</td><td>No</td></tr>
+      </tbody>
+    </table>
   </section>
 <section id="implementation" class="wrap band" aria-labelledby="impl-title">
     <h2 id="impl-title" class="sec-title">Implementation brief</h2>
@@ -338,6 +421,12 @@
     </dl>
     <p>The pilot needs about $1,085 in initial funding. Its first goal is to test whether the platform gives students enough value to justify running it.</p>
   </section>
+  <section class="wrap band" aria-labelledby="expand-title">
+    <h2 id="expand-title" class="sec-title">Expansion plans</h2>
+    <p class="lede-sm">The pilot runs for weeks 7 to 9, is evaluated in weeks 10 to 11, and reaches its expansion decision in week 12.</p>
+    <p>At week 12 we decide whether to continue, modify, or stop, using the pilot metrics above. We have not planned anything beyond that decision.</p>
+  </section>
+
 <section class="wrap band" aria-labelledby="poster-title">
     <h2 id="poster-title" class="sec-title">Marketing: draft poster copy</h2>
     <p class="lede-sm">Draft copy for a printed poster or social post. Not yet designed or printed.</p>
@@ -346,6 +435,12 @@
       <p>Post a trip, see who is leaving at the same time, and split the fare with 2 to 4 UNC students. unc.edu email required.</p>
       <p>Ride Share · rideshareunc.netlify.app</p>
     </div>
+  </section>
+  <section id="prototype" class="wrap band">
+    <h2 class="sec-title">Working prototype</h2>
+    <p class="lede-sm">The Ride Board prototype, shown in full below. It is also available in its own tab.</p>
+    <iframe src="prototype.html" title="Ride Board prototype" loading="lazy" style="width:100%;height:80vh;min-height:640px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
+    <p><a href="prototype.html">Open the prototype in a new page</a> · <a href="trips.html">Browse trips</a> · <a href="faq.html">FAQs</a></p>
   </section>
   <section id="guide" class="wrap band">
     <h2 class="sec-title">Course design sprint guide</h2>
@@ -514,12 +609,6 @@
 <p>Then make one recommendation:</p>
 <ul><li><b>CONTINUE</b> — Evidence supports moving forward.</li><li><b>PIVOT</b> — The underlying opportunity remains attractive, but the proposed solution needs to change.</li><li><b>STOP</b> — The evidence does not currently justify pursuing the solution. Stopping can be an excellent decision.</li></ul>
 </details>
-  </section>
-  <section id="prototype" class="wrap band">
-    <h2 class="sec-title">Working prototype</h2>
-    <p class="lede-sm">The Ride Board prototype, shown in full below. It is also available in its own tab.</p>
-    <iframe src="prototype.html" title="Ride Board prototype" loading="lazy" style="width:100%;height:80vh;min-height:640px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
-    <p><a href="prototype.html">Open the prototype in a new page</a> · <a href="trips.html">Browse trips</a> · <a href="faq.html">FAQs</a></p>
   </section>
 
 </main>
