@@ -69,19 +69,6 @@
   @keyframes qin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .quote-card, .qf { animation: none; transition: none; } }
 </style>
-<script id="quotes-js">
-(function () {
-  var btns = document.querySelectorAll('.qf');
-  var cards = document.querySelectorAll('.quote-card');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var key = b.getAttribute('data-filter');
-      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function (c) { c.hidden = key !== 'all' && c.getAttribute('data-theme') !== key; });
-    });
-  });
-})();
-</script>
 </head>
 <body>
 
@@ -741,5 +728,18 @@
 </footer>
 
 <script src="app.js"></script>
+<script id="quotes-js">
+(function () {
+  var btns = document.querySelectorAll('.qf');
+  var cards = document.querySelectorAll('.quote-card');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-filter');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = key !== 'all' && c.getAttribute('data-theme') !== key; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
