@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
 /* Shared styles for every page. Palette: light only. Pale blue paper, mid Carolina-style blue accent, slate text. Type: grotesk display, plain body, mono for times. */
 :root {
   --bg: #F5F9FD;
@@ -9,7 +10,9 @@
   --accent-ink: #FFFFFF;
   --tint: #E3F0FA;
   --danger: #C0392B;
-  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --navy: #132A4D;
+  --navy-ink: #C9DCEF;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
   --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
@@ -29,7 +32,8 @@ body {
   flex-direction: column;
 }
 main { flex: 1; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 em, h2 em { font-style: italic; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 p { margin: 0; }
@@ -42,13 +46,13 @@ a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Header */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--navy); margin-left: -16px; margin-right: -16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.brand { font-family: var(--font-display); font-size: 1.35rem; color: #FFFFFF; text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.top nav a { color: var(--muted); text-decoration: none; padding-block: 6px; }
-.top nav a:hover, .top nav a[aria-current="page"] { color: var(--ink); }
-.top nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+.top nav a { color: var(--navy-ink); text-decoration: none; padding-block: 6px; font-size: 0.95rem; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: #FFFFFF; }
+.top nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #FFE7A3; }
 
 /* Buttons and fields */
 .btn {
