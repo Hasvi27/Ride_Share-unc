@@ -53,6 +53,35 @@
   @media (max-width: 760px) { .stat-strip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
   @media (max-width: 420px) { .stat-strip { grid-template-columns: 1fr; } }
 </style>
+<style id="quotes-css">
+  .qf-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .qf { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: transform .15s, background .15s; }
+  .qf:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .qf[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .quote-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 1px 2px rgba(23,50,79,.06); transition: transform .15s, box-shadow .15s; animation: qin .35s ease both; }
+  .quote-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(23,50,79,.10); }
+  .quote-card p { margin: 0 0 12px; line-height: 1.5; font-style: italic; color: var(--ink); }
+  .quote-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .quote-card .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; background: var(--tint); color: var(--accent-ink, var(--navy)); padding: 3px 9px; border-radius: 999px; }
+  .quote-card .who { font-size: .8rem; color: var(--muted); }
+  .quote-card[hidden] { display: none; }
+  @keyframes qin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .quote-card, .qf { animation: none; transition: none; } }
+</style>
+<script id="quotes-js">
+(function () {
+  var btns = document.querySelectorAll('.qf');
+  var cards = document.querySelectorAll('.quote-card');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-filter');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = key !== 'all' && c.getAttribute('data-theme') !== key; });
+    });
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -284,18 +313,22 @@
 <div class="bar-row"><span class="bar-label">Correctly understand fare splitting</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8 of 10</span></div>
 </div>
 <h4>What participants said</h4>
-    <ul>
-      <li>Student 1: "I like the idea, but I would want to see when the other person is leaving before requesting a ride."</li>
-      <li>Student 2: "It is pretty straightforward. I would probably use this for airport trips."</li>
-      <li>Student 3: "I wouldn't want my exact pickup location visible to everyone."</li>
-      <li>Student 4: "It would help if I could see how many seats are available."</li>
-      <li>Student 5: "I would want to know whether the other person is actually a UNC student."</li>
-      <li>Student 6: "The fare calculator is useful, but I want to know whether the amount is an estimate or guaranteed."</li>
-      <li>Student 7: "I would use this if I could find someone going at around the same time."</li>
-      <li>Student 8: "I wasn't sure whether requesting a ride meant the other person had accepted."</li>
-      <li>Student 9: "I like that the platform doesn't handle payments."</li>
-      <li>Student 10: "There should be a way to cancel a" (comment cut off in our notes)</li>
-    </ul>
+<div class="quotes" id="quotes">
+  <div class="qf-row" role="group" aria-label="Filter comments by theme"><button type="button" class="qf" aria-pressed="true" data-filter="all">All (10)</button><button type="button" class="qf" aria-pressed="false" data-filter="trust">Trust (1)</button><button type="button" class="qf" aria-pressed="false" data-filter="transparency">Transparency (2)</button><button type="button" class="qf" aria-pressed="false" data-filter="coordination">Coordination (4)</button><button type="button" class="qf" aria-pressed="false" data-filter="privacy">Privacy (1)</button><button type="button" class="qf" aria-pressed="false" data-filter="other">Other (2)</button></div>
+  <div class="quote-grid">
+<article class="quote-card" data-theme="coordination"><p>&ldquo;I like the idea, but I would want to see when the other person is leaving before requesting a ride.&rdquo;</p><div class="quote-meta"><span class="tag">Coordination</span><span class="who">Student 1</span></div></article>
+<article class="quote-card" data-theme="other"><p>&ldquo;It is pretty straightforward. I would probably use this for airport trips.&rdquo;</p><div class="quote-meta"><span class="tag">Other</span><span class="who">Student 2</span></div></article>
+<article class="quote-card" data-theme="privacy"><p>&ldquo;I wouldn't want my exact pickup location visible to everyone.&rdquo;</p><div class="quote-meta"><span class="tag">Privacy</span><span class="who">Student 3</span></div></article>
+<article class="quote-card" data-theme="coordination"><p>&ldquo;It would help if I could see how many seats are available.&rdquo;</p><div class="quote-meta"><span class="tag">Coordination</span><span class="who">Student 4</span></div></article>
+<article class="quote-card" data-theme="trust"><p>&ldquo;I would want to know whether the other person is actually a UNC student.&rdquo;</p><div class="quote-meta"><span class="tag">Trust</span><span class="who">Student 5</span></div></article>
+<article class="quote-card" data-theme="transparency"><p>&ldquo;The fare calculator is useful, but I want to know whether the amount is an estimate or guaranteed.&rdquo;</p><div class="quote-meta"><span class="tag">Transparency</span><span class="who">Student 6</span></div></article>
+<article class="quote-card" data-theme="coordination"><p>&ldquo;I would use this if I could find someone going at around the same time.&rdquo;</p><div class="quote-meta"><span class="tag">Coordination</span><span class="who">Student 7</span></div></article>
+<article class="quote-card" data-theme="transparency"><p>&ldquo;I wasn't sure whether requesting a ride meant the other person had accepted.&rdquo;</p><div class="quote-meta"><span class="tag">Transparency</span><span class="who">Student 8</span></div></article>
+<article class="quote-card" data-theme="other"><p>&ldquo;I like that the platform doesn't handle payments.&rdquo;</p><div class="quote-meta"><span class="tag">Other</span><span class="who">Student 9</span></div></article>
+<article class="quote-card" data-theme="coordination"><p>&ldquo;There should be a way to cancel a cab could be booked for poeple all over the campus, who dont know each other&rdquo;</p><div class="quote-meta"><span class="tag">Coordination</span><span class="who">Student 10</span></div></article>
+  </div>
+  <p class="src">Themes are the team's grouping of comments. Tap a theme to filter.</p>
+</div>
     <h4>What we took from round 1</h4>
     <p>Three problems came up. Trust: students want some confidence that a driver is affiliated with UNC. Transparency: students need to know whether a request was accepted and whether a fare is an estimate. Coordination: departure time, open seats, and cancellation matter.</p>
     <table class="data">
