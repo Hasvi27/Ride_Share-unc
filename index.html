@@ -7,6 +7,14 @@
   <title>Ride Share | Design sprint</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
+<style>
+  .guide-item { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 12px 0; padding: 0 16px; }
+  .guide-item > summary { cursor: pointer; font-weight: 600; padding: 14px 0; color: var(--ink); }
+  .guide-item[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .guide-item blockquote { margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--tint); }
+  .guide-item ul, .guide-item ol { padding-left: 22px; }
+  .guide-item p, .guide-item li { line-height: 1.6; }
+</style>
 </head>
 <body>
 
@@ -23,6 +31,7 @@
       <a href="#evaluate">Evaluate</a>
       <a href="#implementation">Implementation</a>
       <a href="#prototype">Prototype</a>
+      <a href="#guide">Guide</a>
     </nav>
   </div>
 </header>
@@ -337,6 +346,174 @@
       <p>Post a trip, see who is leaving at the same time, and split the fare with 2 to 4 UNC students. unc.edu email required.</p>
       <p>Ride Share · rideshareunc.netlify.app</p>
     </div>
+  </section>
+  <section id="guide" class="wrap band">
+    <h2 class="sec-title">Course design sprint guide</h2>
+    <p class="lede-sm">The full ECON 325 guide, by section. Open any section to read it.</p>
+<details class="guide-item">
+<summary>Overview</summary>
+<h2>ECON 325 — Design Sprint Guide</h2>
+<p class="kicker">From Problem → Evidence → Solution → Test → Decision</p>
+<p>Team Assignment | Teams of 3 | 20% of Course Grade<br>October 20–November 24</p>
+<h3>Purpose</h3>
+<p>The Design Sprint asks your team to solve a real problem for a client.</p>
+<p>You are not being asked simply to create a polished presentation, website, or AI agent. Your job is to understand the problem, gather evidence, develop alternatives, build something useful, test it, and make a defensible recommendation.</p>
+<p>We will use PRICE as our decision-making framework:</p>
+<ul><li>P — Problem</li><li>R — Research</li><li>I — Ideate</li><li>C — Curate</li><li>E — Edit / Evaluate</li></ul>
+<p>The process will not always be linear. New evidence may send you backward. Your first idea may be wrong. Your prototype may fail. The client's initial description of the problem may turn out to be a symptom rather than the underlying problem.</p>
+<p>That is part of the sprint.</p>
+</details>
+<details class="guide-item">
+<summary>The Challenge</summary>
+<h3>The Challenge</h3>
+<p>Your team will receive a client problem or opportunity.</p>
+<p>By November 19, you should be able to answer five questions:</p>
+<ol>
+<li>What problem should the client actually solve?<br>Students without cars need to see who else is traveling at the same time, without having to ask around. Cost is the reason it matters, but timing and not knowing who is going are what stop a match.</li>
+<li>What evidence supports that conclusion?<ul>
+<li>85.5% (71) have tried to find a shared ride.</li>
+<li>60.2% (50) skipped or changed a trip because of cost.</li>
+<li>Among 64 students who named barriers, 56.3% cited mismatched timing and 51.6% cited schedules not lining up.</li>
+<li>91.9% (68 of 74) asked friends directly, and 37.5% (24 of 64) did not know who else was going.</li></ul></li>
+<li>What alternatives did you consider?<ul>
+<li>A. Ride board with departure windows (chosen): students post date, leave-by time, and fare, and the exact pickup spot is shown after a request.</li>
+<li>B. Structured group chat process: a pinned weekly template in an existing group chat.</li>
+<li>C. Campus transit change: ask the university for later and airport shuttles that match the same windows.</li>
+<li>D. AI matching agent: matches students by schedule. We did not choose it yet because calendar access is a privacy barrier and there is no matching data.</li></ul></li>
+<li>What did you build and learn by testing it?<br>A web-based prototype called Ride Board was designed specifically for UNC students without a car who could connect to those who were already going off campus and sharing the ride expenses (such as an Uber and/or Lyft). The prototype includes pages for browsing trips coming up soon, posting a ride, calculating ride expenses divided among 2-4 passengers, and frequently asked questions. Also, it remains free, unc.edu email protected and outside driver payments and services. Our survey of UNC students suggested that they would be willing to post and join trips organized among students, rather than relying only on friends. Round 1 and round 2 prototype tests are reported on the Sprint page.</li>
+<li>What should the client do next?<br>Your solution may involve AI, but an AI agent is not automatically the answer.<br>Use AI where it creates value. Use humans where humans create value.<br>Based on where we currently are in the process, the client must continue to test with regards to the Ride Board prototype. It is important to keep it open and accessible, require users to be unc.edu-gated (potentially evolving to outside of UNC), and have nothing to do with driver payment and services. The main priority should be clear communication of time windows for departure and fare-splitting among two to four passengers and peer coordination which became apparent in our interviews. The next step should be to take a pilot program with UNC students for off-campus rides during peak hours.</li>
+</ol>
+</details>
+<details class="guide-item">
+<summary>P — Problem</summary>
+<h3>P — PROBLEM <span class="muted">October 20</span></h3>
+<p>What are we actually trying to solve?</p>
+<p>Start with the client's challenge, but don't assume the initial problem statement is correct. Identify:</p>
+<ul>
+<li>Client/stakeholder: Students at UNC who lack cheap and convenient transportation.</li>
+<li>Desired outcome: Students are easily able to find carpool options within minutes.</li>
+<li>Current problem: Students struggle to find ridesharing options to common student locations such as groceries, airport, apartments, etc. It is too expensive to pay for a single uber/lyft and it is hard to find friends last minute for rideshare options.</li>
+<li>Evidence that the problem exists: All founding members have personally experienced this problem and a UNC poll shows the same issue with other students, especially those without a car on campus.</li>
+<li>Constraints: UNC campus and surrounding Chapel Hill-Carroboro area with 2-3 further destinations.</li>
+<li>Key stakeholders: Students who regularly need to travel to off campus or further locations and don't have reliable transportation so they rely on ridesharing; Other ridesharing apps such as uber or lyft;</li>
+<li>What you know: Booking rides is convenient but expensive</li>
+<li>What you think: Students prefer cheap and convenient modes of transportation</li>
+<li>What you assume: Students would be willing to split fares and rideshare with “strangers” as long as they are also from UNC.</li>
+<li>What you don't know: Would students be willing to turn this into a community building app, and how readily will students adopt this.</li>
+</ul>
+<p><b>Ask:</b> Is this the problem—or a symptom of something else?</p>
+<p><b>Output:</b> Create a concise Problem Statement:</p>
+<blockquote>UNC students without cars need a better way to find out who else is traveling when they are, because schedules rarely line up and friends are usually the only people they can ask. Success would mean students can find someone heading the same way without asking around, and fewer trips get skipped or made at full price because of cost.</blockquote>
+<p>Then identify your team's 3–5 most important assumptions.</p>
+<p><b>Assumptions:</b></p>
+<ol><li>Students will be willing to split costs and travel with UNC students they don’t know.</li><li>Students would prefer to ride share rather than pay full price.</li></ol>
+</details>
+<details class="guide-item">
+<summary>R — Research</summary>
+<h3>R — RESEARCH <span class="muted">October 22–27</span></h3>
+<p>What do we need to learn before deciding what to build?</p>
+<p>Use research to reduce uncertainty—not simply to accumulate information.</p>
+<p>Depending on your challenge, evidence may include:</p>
+<p><b>Primary research</b></p>
+<ul><li>Stakeholder interviews</li><li>Customer/user interviews</li><li>Observation</li><li>Surveys</li><li>Focus groups</li><li>Workflow analysis</li></ul>
+<p><b>Secondary research</b></p>
+<ul><li>Competitors</li><li>Comparable organizations</li><li>Industry trends</li><li>Existing technologies</li><li>Customer behavior</li><li>Relevant data/reports</li></ul>
+<p>AI can help you research, synthesize, identify patterns, and develop questions.</p>
+<p>AI-generated information is not automatically evidence. Verify important claims and sources.</p>
+<h3>Move from research to insight</h3>
+<p>Don't give the client a list of findings.</p>
+<p><b>Ask:</b></p>
+<ul><li>What patterns do we see?</li><li>Where are the biggest pain points?</li><li>Where does time/money/attention get wasted?</li><li>Which assumptions were wrong?</li><li>What surprised us?</li><li>Where could a human, process, technology, or AI intervention create meaningful value?</li></ul>
+<p><b>Output:</b> Identify 3–5 Key Insights.</p>
+<p>For each: Evidence → Insight → Why it matters</p>
+<h4>Cost &amp; Trip Trade-offs</h4>
+<ul>
+<li>Evidence: 60.2% (50 of 83) of respondents have skipped or changed a trip due to cost, while 44.6% (37 of 83) do not have a car in Chapel Hill, and open-ended responses highlight high rideshare/delivery costs alongside 36.1% (30 of 83) skipping a class or meeting to go off campus when cheaper.</li>
+<li>Insight: High solo transit and rideshare costs force students without cars to forgo trips, change plans, or rearrange obligations.</li>
+<li>Why it matters: Lowering per-person travel costs through shared rides directly addresses a major barrier to student mobility and affordability.</li></ul>
+<h4>Coordination &amp; Schedule Friction</h4>
+<ul>
+<li>Evidence: 85.5% (71 of 83) have tried to find someone to share a ride, yet only 17.8% (13 of 73) found someone easily in advance; among 64 respondents on barriers, 56.3% (36) cited mismatched timing and 51.6% (33) cited schedules not lining up.</li>
+<li>Insight: Demand for ride-sharing is high, but ad-hoc coordination breaks down when trying to align departure times and schedules.</li>
+<li>Why it matters: Any solution that only broadcasts a trip without matching schedules or timing will still leave most riders stranded.</li></ul>
+<h4>Over-Reliance on Direct Friend Outreach</h4>
+<ul>
+<li>Evidence: Of 74 respondents, 91.9% (68) asked friends directly when looking for a shared ride, while GroupMe (18.9%, 14), Instagram (14.9%, 11), and WhatsApp (2.7%, 2) were used much less often, and 37.5% (24 of 64) did not know who else was going.</li>
+<li>Insight: Students default to asking friends one-on-one because broader group channels feel sparse or uncoordinated, limiting visibility beyond their immediate circle.</li>
+<li>Why it matters: Expanding visibility to trusted peers traveling on the same route—without relying on manual DMs or buried group posts—is key to filling seats.</li></ul>
+</details>
+<details class="guide-item">
+<summary>I — Ideate</summary>
+<h3>I — IDEATE <span class="muted">October 29</span></h3>
+<p>What could we do?</p>
+<p>Do not immediately build your first idea. Generate multiple ways of addressing the problem.</p>
+<p>Your alternatives might include:</p>
+<ul><li>changing a process;</li><li>changing the customer/user experience;</li><li>training or education;</li><li>changing responsibilities;</li><li>improving communication;</li><li>a simple technology solution;</li><li>an AI-assisted workflow;</li><li>an AI agent;</li><li>a combination of human + AI interventions.</li></ul>
+<h3>AI Agent Fundamentals</h3>
+<p>You should understand the distinction between:</p>
+<ul><li>Prompt — AI completes an individual task.</li><li>Workflow — several defined tasks are connected.</li><li>Agent — AI can pursue an objective through multiple steps, tools, decisions, or interactions with appropriate human oversight.</li></ul>
+<p><b>Ask:</b> What should the human do? What should AI do? Where must a human remain in the loop?</p>
+<p><b>Output:</b> Generate at least three meaningfully different alternatives.</p>
+</details>
+<details class="guide-item">
+<summary>C — Curate + Create</summary>
+<h3>C — CURATE + CREATE <span class="muted">November 3</span></h3>
+<p>Which solution should we pursue?</p>
+<p>Do not choose based solely on which idea your team likes best. Establish criteria.</p>
+<p>Consider:</p>
+<ul><li>Desirability — Will users/stakeholders value it?</li><li>Feasibility — Can it actually be implemented?</li><li>Viability — Do the economics/resources make sense?</li><li>Impact — How much difference could it make?</li><li>Risk — What could go wrong?</li><li>Human + AI fit — Is technology being used appropriately?</li></ul>
+<p>Then make a decision.</p>
+<h3>Probability Estimate</h3>
+<p>Before building, record:</p>
+<blockquote>We estimate a 45% probability that this solution will meaningfully improve the desired outcome.</blockquote>
+<p>Then ask: What would have to be true for us to be right?</p>
+<blockquote>Enough students opting in for the same destination/time window, clear cost-splitting norms, and students trusting non-friend peers</blockquote>
+<h3>Build</h3>
+<p>Create the simplest prototype capable of testing your important assumptions. That might be:</p>
+<ul><li>AI agent</li><li>agentic workflow</li><li>Lovable prototype</li><li>landing page</li><li>service prototype</li><li>customer journey</li><li>communication campaign</li><li>process redesign</li><li>dashboard</li><li>sales/partnership concept</li><li>another appropriate prototype.</li></ul>
+<p>Polish is not the objective. Learning is.</p>
+</details>
+<details class="guide-item">
+<summary>E — Evaluate + Edit</summary>
+<h3>E — EVALUATE + EDIT <span class="muted">November 5–17</span></h3>
+<p>Put the prototype in front of users, stakeholders, realistic scenarios, or appropriate test cases.</p>
+<p>Record:</p>
+<ul>
+<li><b>We expected...</b> UNC students without cars to report struggling with shared rides mainly because of cost and not knowing who else is traveling, and to actively use group chats or apps to find rides.</li>
+<li><b>We observed...</b> While 85.5% of our particpants have tried finding a shared ride and 60.2% have skipped or changed a trip due to cost, 91.9% asked friends directly rather than relying on GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules not lining up were the top issues, ahead of not knowing who else was going, discomfort, cost-splitting awkwardness, and buried messages</li>
+<li><b>We learned...</b> Strong demand for shared rides exists, but timing and schedule alignment, alongside trust with non-friends and awkwardness around splitting costs matter just as much as basic visibility, and round 1 and round 2 tests of the prototype with UNC students are now complete.</li>
+<li><b>Therefore we changed...</b> Rather than building a generic, unguided ride board or assuming students will casually message strangers, we should anchor our website/app concept around clear departure time windows, transparent cost splits, and opt-in peer trust and test a simple prototype with 3–5 UNC students before claiming it works.</li>
+</ul>
+<p>Evaluate where appropriate:</p>
+<ul><li>usefulness;</li><li>accuracy;</li><li>user experience;</li><li>failure modes;</li><li>edge cases;</li><li>cost;</li><li>implementation difficulty;</li><li>scalability;</li><li>human oversight;</li><li>measurable impact.</li></ul>
+</details>
+<details class="guide-item">
+<summary>Red Team / Blue Team</summary>
+<h3>RED TEAM / BLUE TEAM</h3>
+<h4>Blue Team</h4>
+<p>Make the strongest possible case for your recommendation. What evidence suggests this will work?</p>
+<p>There is a strong demand from UNC students to share rides since 85.5% of survey respondents (71 out of 83) have searched for a shared ride. The cost and poor transportation options play their role in determining students’ choices since 60.2% of participants (50 out of 83) cancelled or altered their plans due to the cost issues, while 36.1% of respondents (30 out of 83) skipped classes or meetings in order to go off campus in the cheaper way. The expensive rideshare and deliveries, limited bus routes and availability are mentioned by students very often. A ride-matching site/application aims at eliminating the two biggest barriers – poor timing synchronization (56.3%, 36 out of 64) and poor schedules synchronization (51.6%, 33 out of 64).</p>
+<h4>Red Team</h4>
+<p>Try to destroy it. What assumptions are weak? What evidence contradicts you? What could go wrong? What would make the client reject it? What happens if your AI/technology fails? What unintended consequences could occur?</p>
+<p>Then edit the solution.</p>
+<p>Because habit and social familiarity play into a shift in platforms, it is easy to see that 91.9% (68 out of 74 people surveyed) approached their friends directly when they were looking for a shared ride compared to approaching via GroupMe (18.9%), Instagram (14.9%), or WhatsApp (2.7%). Furthermore, 20.3% (13 out of 64) reported social discomfort in making a request and 14.1% (9 out of 64) noted difficulty sharing the cost of the ride. Safety, rigidity of plans, and car owners with cars parked outside the campus have been noted as reasons. Initially, low availability of riders could have been an issue.</p>
+</details>
+<details class="guide-item">
+<summary>Premortem</summary>
+<h3>PREMORTEM</h3>
+<p>Before making your final recommendation: imagine it is one year from now. The client implemented your recommendation, and it failed badly. Why? Identify the most plausible causes. Then decide which risks should change your recommendation or implementation plan.</p>
+<p>Failure a year from now will likely be due to the reluctance of students to move beyond their existing connections to coordinate with other people via an app or website. The low liquidity associated with specific times and dates would make users deal with schedule conflicts and take personal ride-sharing, buses, or opt-out of the whole thing. Lastly, issues with splitting ride costs will discourage them from using the platform.</p>
+</details>
+<details class="guide-item">
+<summary>Final Decision</summary>
+<h3>FINAL DECISION <span class="muted">November 17</span></h3>
+<p>Update your probability:</p>
+<ul><li>Initial probability: 45%</li><li>Final probability: 50%</li></ul>
+<p>Why did it change?</p>
+<p>After making the prototype helped us understand the mechanisms behind splitting fares and trip sharing, but our underlying research hasn’t improved significantly enough to warrant a jump in the probability. Coordination, trust between non-acquaintances, and scheduling still need to be tested.</p>
+<p>Then make one recommendation:</p>
+<ul><li><b>CONTINUE</b> — Evidence supports moving forward.</li><li><b>PIVOT</b> — The underlying opportunity remains attractive, but the proposed solution needs to change.</li><li><b>STOP</b> — The evidence does not currently justify pursuing the solution. Stopping can be an excellent decision.</li></ul>
+</details>
   </section>
   <section id="prototype" class="wrap band">
     <h2 class="sec-title">Working prototype</h2>
