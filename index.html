@@ -69,6 +69,21 @@
   @keyframes qin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .quote-card, .qf { animation: none; transition: none; } }
 </style>
+<style id="charts-css">
+  .pie-chart { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: 18px 0; }
+  .pie, .donut { width: min(240px, 70vw); aspect-ratio: 1; border-radius: 50%; position: relative; box-shadow: 0 1px 2px rgba(23,50,79,.08); }
+  .donut .hole { position: absolute; inset: 22%; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .legend { list-style: none; padding: 0; margin: 0; width: 100%; max-width: 520px; text-align: left; }
+  .legend li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+  .legend b { font-variant-numeric: tabular-nums; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pair > figure { margin: 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+  .kv-table th[scope="row"] { width: 32%; background: var(--tint); color: var(--ink); }
+  .kv-table td, .kv-table th { vertical-align: top; }
+  main strong { color: var(--navy); }
+</style>
 </head>
 <body>
 
@@ -140,14 +155,14 @@
 <section class="wrap band" aria-labelledby="p-title">
     <h2 id="p-title" class="sec-title">P: Problem</h2>
     <p class="lede-sm">What are we actually trying to solve? We started from the client challenge and tested whether it was the real problem or a symptom.</p>
-    <dl class="kv">
-      <div><dt>Client and stakeholders</dt><dd>Students at UNC who lack cheap and convenient transportation, and the ride apps they rely on.</dd></div>
-      <div><dt>Desired outcome</dt><dd>Students can find carpool options within minutes.</dd></div>
-      <div><dt>Current problem</dt><dd>Rides to groceries, the airport, and apartments cost too much alone, and it is hard to find friends for a last-minute shared ride.</dd></div>
-      <div><dt>Constraints</dt><dd>UNC campus and the Chapel Hill-Carrboro area, plus two or three further destinations.</dd></div>
-      <div><dt>What we assumed</dt><dd>Students would split fares and ride with other UNC students they do not know.</dd></div>
-      <div><dt>What we do not know</dt><dd>Whether students will treat this as a community-building tool, and how fast they will adopt it.</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">Client and stakeholders</th><td>Students at UNC who lack cheap and convenient transportation, and the ride apps they rely on.</td></tr>
+<tr><th scope="row">Desired outcome</th><td>Students can find carpool options within minutes.</td></tr>
+<tr><th scope="row">Current problem</th><td>Rides to groceries, the airport, and apartments cost too much alone, and it is hard to find friends for a last-minute shared ride.</td></tr>
+<tr><th scope="row">Constraints</th><td>UNC campus and the Chapel Hill-Carrboro area, plus two or three further destinations.</td></tr>
+<tr><th scope="row">What we assumed</th><td>Students would split fares and ride with other UNC students they do not know.</td></tr>
+<tr><th scope="row">What we do not know</th><td>Whether students will treat this as a community-building tool, and how fast they will adopt it.</td></tr>
+</tbody></table>
     <h3 class="sec-sub">Problem statement</h3>
     <p class="quote">UNC students without cars need a better way to find out who else is traveling when they are, because schedules rarely line up and friends are usually the only people they can ask. Success would mean students can find someone heading the same way without asking around, and fewer trips get skipped or made at full price because of cost.</p>
     <h3 class="sec-sub">Key assumptions</h3>
@@ -158,6 +173,7 @@
   </section>
 <section id="research" class="wrap band" aria-labelledby="r-title">
     <h2 id="r-title" class="sec-title">R: Research and insight</h2>
+<div class="pair"><figure class="chart pie-chart"><figcaption><b>Share who have tried to find a shared ride</b></figcaption><div class="donut" style="background:conic-gradient(var(--navy) 0.00% 85.50%, var(--accent) 85.50% 100.00%)" role="img" aria-label="Share who have tried to find a shared ride"><span class="hole"></span></div><ul class="legend"><li><i style="background:var(--navy)"></i><span>Tried to find a shared ride</span><b>85.5% (71 of 83)</b></li><li><i style="background:var(--accent)"></i><span>Remaining (100% minus 85.5%)</span><b>14.5%</b></li></ul></figure></div>
 <div class="chart"><h4>Survey results (83 respondents unless noted)</h4>
 <div class="bar-row"><span class="bar-label">Tried to find a shared ride</span><span class="bar-track"><span class="bar-fill" style="width:85.5%"></span></span><span class="bar-val">85.5%</span></div>
 <div class="bar-row"><span class="bar-label">Skipped or changed a trip because of cost</span><span class="bar-track"><span class="bar-fill" style="width:60.2%"></span></span><span class="bar-val">60.2%</span></div>
@@ -353,12 +369,12 @@
     <h2 id="e-title" class="sec-title">E: Evaluate and edit</h2>
 <div class="summary"><strong>Summary</strong>Decision: continue. The probability moved from 45% to 50%. Testing and the pilot plan are below.</div>
     <p class="lede-sm">We expected students to struggle mainly with cost and not knowing who else was traveling, and to rely on group chats and apps. Here is what we saw and what we changed.</p>
-    <dl class="kv">
-      <div><dt>We expected</dt><dd>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</dd></div>
-      <div><dt>We observed</dt><dd>85.5% have tried to find a shared ride and 60.2% have skipped or changed a trip due to cost. 91.9% asked friends directly rather than using GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules were the top issues, ahead of not knowing who was going, discomfort, awkward cost splitting, and buried messages.</dd></div>
-      <div><dt>We learned</dt><dd>Demand for shared rides is strong, but timing, schedule alignment, trust with non-friends, and awkward cost splitting matter as much as basic visibility. Round 2 tested the revised prototype with 10 students, and the results are in the Evaluate section.</dd></div>
-      <div><dt>So we changed</dt><dd>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Round 1 tests the prototype with at least 10 UNC students, then round 2 follows our changes (see the testing plan below). A 3 to 5 person pilot is exploratory only and does not replace round 1.</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">We expected</th><td>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</td></tr>
+<tr><th scope="row">We observed</th><td>85.5% have tried to find a shared ride and 60.2% have skipped or changed a trip due to cost. 91.9% asked friends directly rather than using GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules were the top issues, ahead of not knowing who was going, discomfort, awkward cost splitting, and buried messages.</td></tr>
+<tr><th scope="row">We learned</th><td>Demand for shared rides is strong, but timing, schedule alignment, trust with non-friends, and awkward cost splitting matter as much as basic visibility. Round 2 tested the revised prototype with 10 students, and the results are in the Evaluate section.</td></tr>
+<tr><th scope="row">So we changed</th><td>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Round 1 tests the prototype with at least 10 UNC students, then round 2 follows our changes (see the testing plan below). A 3 to 5 person pilot is exploratory only and does not replace round 1.</td></tr>
+</tbody></table>
     <h3 class="sec-sub">Blue team: the strongest case</h3>
     <p>Demand is strong: 85.5% have searched for a shared ride. Cost matters: 60.2% cancelled or changed plans, and 36.1% skipped classes or meetings to go off campus the cheaper way. A matching site targets the two biggest barriers, timing (56.3%) and schedules (51.6%).</p>
     <h3 class="sec-sub">Red team: what could break</h3>
@@ -373,21 +389,22 @@
 <section class="wrap band" aria-labelledby="test-plan-title">
     <h2 id="test-plan-title" class="sec-title">Testing plan</h2>
     <p class="lede-sm">Interviews are complete: 15 people, and they confirmed the problem. Round 1 tested the prototype with 10 students, and round 2 tested the revised version with 10 students. Both are reported in the results below.</p>
-    <dl class="kv">
-      <div><dt>Round 1</dt><dd>At least 10 UNC students. Tasks: find a trip, post a trip, request to join, explain how the fare is split, and name anything confusing.</dd></div>
-      <div><dt>Round 2</dt><dd>After changes from round 1, with another group of students. Adds one question: would you ride with someone you do not know, and what would make you comfortable (verification, safeguards)?</dd></div>
-      <div><dt>What we record</dt><dd>Number of participants, task completion, time per task, confusing features, suggestions, willingness to use the platform, and what changed between rounds and why.</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">Round 1</th><td>At least 10 UNC students. Tasks: find a trip, post a trip, request to join, explain how the fare is split, and name anything confusing.</td></tr>
+<tr><th scope="row">Round 2</th><td>After changes from round 1, with another group of students. Adds one question: would you ride with someone you do not know, and what would make you comfortable (verification, safeguards)?</td></tr>
+<tr><th scope="row">What we record</th><td>Number of participants, task completion, time per task, confusing features, suggestions, willingness to use the platform, and what changed between rounds and why.</td></tr>
+</tbody></table>
   </section>
 <section class="wrap band" aria-labelledby="final-title">
     <h2 id="final-title" class="sec-title">Final decision</h2>
+<div class="pair"><figure class="chart pie-chart"><figcaption><b>Initial estimate</b></figcaption><div class="donut" style="background:conic-gradient(var(--navy) 0.00% 45.00%, var(--accent) 45.00% 100.00%)" role="img" aria-label="Initial estimate"><span class="hole"></span></div><ul class="legend"><li><i style="background:var(--navy)"></i><span>Estimate: likely to improve the outcome</span><b>45%</b></li><li><i style="background:var(--accent)"></i><span>Remaining (100% minus estimate)</span><b>55%</b></li></ul></figure><figure class="chart pie-chart"><figcaption><b>Final estimate</b></figcaption><div class="donut" style="background:conic-gradient(var(--navy) 0.00% 50.00%, var(--accent) 50.00% 100.00%)" role="img" aria-label="Final estimate"><span class="hole"></span></div><ul class="legend"><li><i style="background:var(--navy)"></i><span>Estimate: likely to improve the outcome</span><b>50%</b></li><li><i style="background:var(--accent)"></i><span>Remaining (100% minus estimate)</span><b>50%</b></li></ul></figure></div>
     <p class="lede-sm">We updated the probability after building the prototype and running round 2 testing.</p>
-    <dl class="kv">
-      <div><dt>Initial probability</dt><dd>45%</dd></div>
-      <div><dt>Final probability</dt><dd>50%</dd></div>
-      <div><dt>Why it changed</dt><dd>Building the prototype clarified how fare splitting and trip sharing work. Our underlying research has not improved enough to justify a bigger jump. Coordination, trust between non-acquaintances, and scheduling still need testing.</dd></div>
-      <div><dt>Recommendation</dt><dd><b>Continue.</b> The evidence supports moving forward, with the tests above before any larger claim.</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">Initial probability</th><td>45%</td></tr>
+<tr><th scope="row">Final probability</th><td>50%</td></tr>
+<tr><th scope="row">Why it changed</th><td>Building the prototype clarified how fare splitting and trip sharing work. Our underlying research has not improved enough to justify a bigger jump. Coordination, trust between non-acquaintances, and scheduling still need testing.</td></tr>
+<tr><th scope="row">Recommendation</th><td><b>Continue.</b> The evidence supports moving forward, with the tests above before any larger claim.</td></tr>
+</tbody></table>
   </section>
 <section class="wrap band" aria-labelledby="eco-title">
     <h2 id="eco-title" class="sec-title">Ecosystem map</h2>
@@ -425,16 +442,16 @@
     <h2 id="impl-title" class="sec-title">Implementation brief</h2>
 <div class="summary"><strong>Summary</strong>Projected pilot budget: $1,084.45 for 12 months, covering hosting, database, email, domain, marketing, security review, and 15% contingency. Nothing has been spent and no vendor quotes have been received.</div>
     <p class="lede-sm">A one-page brief for the client. Owner, cost, and metrics are proposals based on our survey and public sources, for the team to confirm.</p>
-    <dl class="kv">
-      <div><dt>What</dt><dd>Continue the Ride Share prototype: a free, unc.edu-gated board for trips with departure windows and fare splits for 2 to 4 riders, with peer coordination.</dd></div>
-      <div><dt>Why</dt><dd>85.5% have tried to find a shared ride, 60.2% skipped or changed a trip because of cost, and mismatched timing is the top barrier.</dd></div>
-      <div><dt>Who owns it</dt><dd>Proposed: the three of us run the pilot, and a campus office (such as Transportation Services or the Sustainability Office) sponsors it. Penn State and the University of Utah both run campus ride-matching through their transportation or sustainability offices. To confirm with the client.</dd></div>
-      <div><dt>How</dt><dd>Keep the prototype open and gated to unc.edu. Keep it separate from driver payments and services. Make time windows and fare splits the first things users see.</dd></div>
-      <div><dt>Cost and resources</dt><dd>Hosting is about $0 to $9 per month. Netlify’s free plan allows 300 credits a month for one member, and the Personal plan is $9 per month if we go over. A real pilot also needs data storage, email notifications, and a security review. These are costed in the 12-month budget under Pilot plan, team, and budget. For scale, a Duke student carpool app project estimated about $20,000 to build, but that was a full app, not a prototype.</dd></div>
-      <div><dt>Metrics</dt><dd>Baseline from our survey, then track during the pilot: 17.8% (13 of 73) found a ride easily in advance; 60.2% (50 of 83) skipped or changed a trip due to cost; 14.1% (9 of 64) found splitting the cost difficult. Pilot measures: share of posted trips that fill to the posted number of riders, requests per posted trip, and share of riders who did not already know the other rider. Set targets after the first pilot round.</dd></div>
-      <div><dt>Risks</dt><dd>Students staying in their own circles, low liquidity at specific times, and awkward cost splitting.</dd></div>
-      <div><dt>Next 30 to 90 days</dt><dd>Run a pilot with 3 to 5 UNC students on off-campus rides during peak hours, then expand to a larger group.</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">What</th><td>Continue the Ride Share prototype: a free, unc.edu-gated board for trips with departure windows and fare splits for 2 to 4 riders, with peer coordination.</td></tr>
+<tr><th scope="row">Why</th><td>85.5% have tried to find a shared ride, 60.2% skipped or changed a trip because of cost, and mismatched timing is the top barrier.</td></tr>
+<tr><th scope="row">Who owns it</th><td>Proposed: the three of us run the pilot, and a campus office (such as Transportation Services or the Sustainability Office) sponsors it. Penn State and the University of Utah both run campus ride-matching through their transportation or sustainability offices. To confirm with the client.</td></tr>
+<tr><th scope="row">How</th><td>Keep the prototype open and gated to unc.edu. Keep it separate from driver payments and services. Make time windows and fare splits the first things users see.</td></tr>
+<tr><th scope="row">Cost and resources</th><td>Hosting is about $0 to $9 per month. Netlify’s free plan allows 300 credits a month for one member, and the Personal plan is $9 per month if we go over. A real pilot also needs data storage, email notifications, and a security review. These are costed in the 12-month budget under Pilot plan, team, and budget. For scale, a Duke student carpool app project estimated about $20,000 to build, but that was a full app, not a prototype.</td></tr>
+<tr><th scope="row">Metrics</th><td>Baseline from our survey, then track during the pilot: 17.8% (13 of 73) found a ride easily in advance; 60.2% (50 of 83) skipped or changed a trip due to cost; 14.1% (9 of 64) found splitting the cost difficult. Pilot measures: share of posted trips that fill to the posted number of riders, requests per posted trip, and share of riders who did not already know the other rider. Set targets after the first pilot round.</td></tr>
+<tr><th scope="row">Risks</th><td>Students staying in their own circles, low liquidity at specific times, and awkward cost splitting.</td></tr>
+<tr><th scope="row">Next 30 to 90 days</th><td>Run a pilot with 3 to 5 UNC students on off-campus rides during peak hours, then expand to a larger group.</td></tr>
+</tbody></table>
   </section>
 <section class="wrap band" aria-labelledby="pilot-title">
     <h2 id="pilot-title" class="sec-title">Pilot plan, team, and budget</h2>
@@ -506,7 +523,8 @@
         <tr><td><b>Total operating budget</b></td><td></td><td><b>$1,084.45</b></td></tr>
       </tbody>
     </table>
-    <div class="chart"><h4>Projected pilot budget by line (annual, $)</h4>
+    <figure class="chart pie-chart"><figcaption><b>Projected pilot budget share of $1,084.45</b></figcaption><div class="pie" style="background:conic-gradient(var(--navy) 0.00% 9.96%, var(--accent) 9.96% 37.62%, var(--muted) 37.62% 48.69%, color-mix(in srgb, var(--accent) 55%, #fff) 48.69% 50.07%, color-mix(in srgb, var(--navy) 55%, #fff) 50.07% 59.29%, var(--line) 59.29% 86.96%, color-mix(in srgb, var(--muted) 45%, #fff) 86.96% 100.00%)" role="img" aria-label="Projected pilot budget share of $1,084.45"></div><ul class="legend"><li><i style="background:var(--navy)"></i><span>Website hosting</span><b>$108 (10.0%)</b></li><li><i style="background:var(--accent)"></i><span>Database and storage</span><b>$300 (27.7%)</b></li><li><i style="background:var(--muted)"></i><span>Email notifications</span><b>$120 (11.1%)</b></li><li><i style="background:color-mix(in srgb, var(--accent) 55%, #fff)"></i><span>Domain</span><b>$15 (1.4%)</b></li><li><i style="background:color-mix(in srgb, var(--navy) 55%, #fff)"></i><span>Marketing and outreach</span><b>$100 (9.2%)</b></li><li><i style="background:var(--line)"></i><span>Security and technical review</span><b>$300 (27.7%)</b></li><li><i style="background:color-mix(in srgb, var(--muted) 45%, #fff)"></i><span>Contingency (15%)</span><b>$141.45 (13.0%)</b></li></ul><p class="src">Shares of the projected total. Projected, not spent, and not vendor quotes.</p></figure>
+<div class="chart"><h4>Projected pilot budget by line (annual, $)</h4>
 <div class="bar-row"><span class="bar-label">Website hosting</span><span class="bar-track"><span class="bar-fill" style="width:36%"></span></span><span class="bar-val">$108</span></div>
 <div class="bar-row"><span class="bar-label">Database and storage</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">$300</span></div>
 <div class="bar-row"><span class="bar-label">Email notifications</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bar-val">$120</span></div>
@@ -517,12 +535,12 @@
 <p class="src">Total projected: $1,084.45. Bars are scaled to $300. Hosting is priced at Netlify's Personal plan ($9 a month).</p>
 </div>
 <p class="fine">Hosting is priced at Netlify's Personal plan, which is $9 a month. Netlify also has a free plan with usage limits. Assumptions: three student founders run the project, with no salaries during the pilot; no advertising revenue, commissions, or payment processing; hosting and database costs reviewed monthly.</p>
-    <dl class="kv">
-      <div><dt>Projected revenue</dt><dd>$0</dd></div>
-      <div><dt>Operating expenses</dt><dd>$943</dd></div>
-      <div><dt>Contingency reserve</dt><dd>$141.45</dd></div>
-      <div><dt>Funding needed for the year</dt><dd>$1,084.45</dd></div>
-    </dl>
+    <table class="data kv-table"><thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><th scope="row">Projected revenue</th><td>$0</td></tr>
+<tr><th scope="row">Operating expenses</th><td>$943</td></tr>
+<tr><th scope="row">Contingency reserve</th><td>$141.45</td></tr>
+<tr><th scope="row">Funding needed for the year</th><td>$1,084.45</td></tr>
+</tbody></table>
     <p>The pilot needs about $1,085 in initial funding. Its first goal is to test whether the platform gives students enough value to justify running it.</p>
   </section>
   <section class="wrap band" aria-labelledby="expand-title">
