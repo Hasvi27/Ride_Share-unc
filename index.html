@@ -84,6 +84,18 @@
   .kv-table td, .kv-table th { vertical-align: top; }
   main strong { color: var(--navy); }
 </style>
+<style id="team-css">
+  .team-block { margin: 24px 0; }
+  .problem-statement { margin: 12px 0 24px; padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--tint); border-radius: 0 12px 12px 0; font-size: 1.05rem; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .team-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(23,50,79,.06); display: flex; flex-direction: column; }
+  .team-card img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: top; display: block; max-width: 100%; height: auto; }
+  .team-card > div { padding: 14px 16px 18px; }
+  .team-card h4 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+  .team-card .meta { margin: 0 0 8px; color: var(--muted); font-size: .85rem; }
+  .team-card blockquote { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--ink); }
+  @media (max-width: 760px) { .team-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -171,6 +183,17 @@
       <li><h3>2. Students would prefer to ride share rather than pay full price.</h3></li>
     </ol>
   </section>
+<div class="team-block">
+  <h3>Our problem statement</h3>
+  <blockquote class="problem-statement">UNC students without cars need a better way to find out who else is traveling when they are, because schedules rarely line up and friends are usually the only people they can ask. Success would mean students can find someone heading the same way without asking around, and fewer trips get skipped or made at full price because of cost.</blockquote>
+  <h3>Why we started</h3>
+  <div class="team-grid">
+<article class="team-card"><img src="img/founder-1.jpg" alt="Smruti Ganta" loading="lazy"><div><h4>Smruti Ganta</h4><p class="meta">Junior, Data Science, minors in Business and Entrepreneurship</p><blockquote>Not only did I have to pay full price to go to the airport alone during rush hour (which meant I had to pay surge pricing), but once I got there, I realized that there were so many UNC students that I could've shared a ride with. I could've saved money and met someone new. Rideshare is supposed to connect students to build a better transportation community at UNC.</blockquote></div></article>
+<article class="team-card"><img src="img/founder-2.jpg" alt="Hasvi Muriki" loading="lazy"><div><h4>Hasvi Muriki</h4><p class="meta">Sophomore, Business and Data Science, minor in Entrepreneurship</p><blockquote>I'm a UNC student working on Ride Share because I've felt this exact headache firsthand. Taking at least two trips to the airport this semester meant dealing with super early hours, feeling bad asking friends to make the drive, and watching rideshare prices shoot way up. Building a space where UNC students can spot who's already heading the same way and split a fare feels like a practical fix to a problem I run into myself.</blockquote></div></article>
+<article class="team-card"><img src="img/founder-3.jpg" alt="Oscar" loading="lazy"><div><h4>Oscar</h4><p class="meta">Junior, Political Science</p><blockquote>I'm a junior studying political science, and I've spent more time than I'd like thinking about how students get around without a car. I kept seeing other students heading the same way with no easy way to know that. A board where people can post a trip and split the fare seems like a simple fix for something I've run into myself.</blockquote></div></article>
+  </div>
+</div>
+
 <section id="research" class="wrap band" aria-labelledby="r-title">
     <h2 id="r-title" class="sec-title">R: Research and insight</h2>
 <div class="pair"><figure class="chart pie-chart"><figcaption><b>Share who have tried to find a shared ride</b></figcaption><div class="donut" style="background:conic-gradient(var(--navy) 0.00% 85.50%, var(--accent) 85.50% 100.00%)" role="img" aria-label="Share who have tried to find a shared ride"><span class="hole"></span></div><ul class="legend"><li><i style="background:var(--navy)"></i><span>Tried to find a shared ride</span><b>85.5% (71 of 83)</b></li><li><i style="background:var(--accent)"></i><span>Remaining (100% minus 85.5%)</span><b>14.5%</b></li></ul></figure></div>
