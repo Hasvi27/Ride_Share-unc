@@ -41,7 +41,7 @@
       <li><h3>1. What problem should the client solve?</h3><p>Students without cars need to see who else is traveling at the same time, without having to ask around. Cost is why it matters. Timing and not knowing who is going are what stop a match.</p></li>
       <li><h3>2. What evidence supports that?</h3><p>85.5% (71 of 83) have tried to find a shared ride. 39.8% (50 of 83) skipped or changed a trip because of cost. Among 64 students who named barriers, 56.3% cited mismatched timing and 51.6% cited schedules not lining up. 91.9% (68 of 74) asked friends directly, and 37.5% (24 of 64) did not know who else was going.</p></li>
       <li><h3>3. What alternatives did we consider?</h3><p>A ride board with departure windows (chosen), a structured group chat process, a campus transit change, and an AI matching agent (set aside for now). Full comparison below.</p></li>
-      <li><h3>4. What did we build, and what did testing show?</h3><p>A web prototype for UNC students without a car, with pages for upcoming trips, posting a ride, splitting the fare among 2 to 4 riders, and FAQs. It is free, requires a unc.edu address, and does not handle driver payments. In a small sample of UNC respondents, students were willing to post and join trips organized among students, not only through friends.</p></li>
+      <li><h3>4. What did we build, and what did testing show?</h3><p>A web prototype for UNC students without a car, with pages for upcoming trips, posting a ride, splitting the fare among 2 to 4 riders, and FAQs. It is free, requires a unc.edu address, and does not handle driver payments. In our survey, students said they would be willing to post and join trips organized among students, not only through friends. That is stated willingness. We have not yet tested the prototype with real users.</p></li>
       <li><h3>5. What should the client do next?</h3><p>Keep the prototype open and unc.edu-gated, and focus on clear departure windows, fare splits for 2 to 4 riders, and peer coordination. Run a pilot with UNC students for off-campus rides during peak hours.</p></li>
     </ol>
   </section>
@@ -108,6 +108,21 @@
     <p>Enough students opt in for the same destination and time window, clear cost-splitting norms exist, and students trust non-friend peers.</p>
   </section>
 
+  <section class="wrap band" aria-labelledby="matrix-title">
+    <h2 id="matrix-title" class="sec-title">Solution selection</h2>
+    <p class="lede-sm">Each option against desirability, feasibility, viability, and risk. Ratings are our team’s judgment from the survey and sources above, not measured scores.</p>
+    <table class="data">
+      <thead><tr><th scope="col">Criterion</th><th scope="col">A. Ride board (chosen)</th><th scope="col">B. Group chat</th><th scope="col">C. Transit change</th><th scope="col">D. AI agent</th></tr></thead>
+      <tbody>
+        <tr><td>Desirability</td><td>High. 85.5% have tried to find a shared ride; 91.9% asked friends, so habit is the barrier to test.</td><td>Medium. Familiar channel, but 18.9% use GroupMe and messages get buried.</td><td>Medium. Wanted, but depends on the university.</td><td>Unknown. No matching data yet.</td></tr>
+        <tr><td>Feasibility</td><td>High. Prototype built, unc.edu gate, fare split for 2 to 4 riders.</td><td>High. Needs no build, but cannot match by time.</td><td>Low. Needs university action outside our control.</td><td>Low. Calendar access is a privacy barrier.</td></tr>
+        <tr><td>Viability</td><td>High. Hosting about $0 to $9 a month; free to students.</td><td>High cost-wise, low reach.</td><td>Unknown. Depends on university budget.</td><td>Unknown. Needs data and privacy review.</td></tr>
+        <tr><td>Main risk</td><td>Low liquidity at specific times, trust between strangers, awkward cost splits.</td><td>Trips stay buried; no time matching.</td><td>Slow, outside our control.</td><td>Privacy, and no data to match on.</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Why A: we can build and run it ourselves, it matches riders by time and shows the fare up front, and it costs the least. Its risks are the ones our testing has to address.</p>
+  </section>
+
   <section class="wrap band" aria-labelledby="build-title">
     <h2 id="build-title" class="sec-title">Build</h2>
     <p class="lede-sm">The simplest prototype that could test our assumptions. Polish was not the goal; learning was.</p>
@@ -121,7 +136,7 @@
       <div><dt>We expected</dt><dd>UNC students without cars would struggle with shared rides mainly because of cost and not knowing who else is traveling, and would actively use group chats or apps.</dd></div>
       <div><dt>We observed</dt><dd>85.5% have tried to find a shared ride and 39.8% have skipped or changed a trip due to cost. 91.9% asked friends directly rather than using GroupMe, Instagram, or WhatsApp. Mismatched timing and schedules were the top issues, ahead of not knowing who was going, discomfort, awkward cost splitting, and buried messages.</dd></div>
       <div><dt>We learned</dt><dd>Demand for shared rides is strong, but timing, schedule alignment, trust with non-friends, and awkward cost splitting matter as much as basic visibility. We have not yet tested a working prototype with real users.</dd></div>
-      <div><dt>So we changed</dt><dd>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Next we test a simple prototype with 3 to 5 UNC students before claiming it works.</dd></div>
+      <div><dt>So we changed</dt><dd>Instead of a generic ride board or assuming students will message strangers, we anchored the concept on clear departure windows, transparent cost splits, and opt-in peer trust. Round 1 tests the prototype with at least 10 UNC students, then round 2 follows our changes (see the testing plan below). A 3 to 5 person pilot is exploratory only and does not replace round 1.</dd></div>
     </dl>
     <h3 class="sec-sub">Blue team: the strongest case</h3>
     <p>Demand is strong: 85.5% have searched for a shared ride. Cost matters: 39.8% cancelled or changed plans, and 36.1% skipped classes or meetings to go off campus the cheaper way. A matching site targets the two biggest barriers, timing (56.3%) and schedules (51.6%).</p>
@@ -135,9 +150,19 @@
     </ol>
   </section>
 
+  <section class="wrap band" aria-labelledby="test-plan-title">
+    <h2 id="test-plan-title" class="sec-title">Testing plan</h2>
+    <p class="lede-sm">Status: <b>not started</b>. No test results exist yet, and none are claimed here.</p>
+    <dl class="kv">
+      <div><dt>Round 1</dt><dd>At least 10 UNC students. Tasks: find a trip, post a trip, request to join, explain how the fare is split, and name anything confusing.</dd></div>
+      <div><dt>Round 2</dt><dd>After changes from round 1, with another group of students. Adds one question: would you ride with someone you do not know, and what would make you comfortable (verification, safeguards)?</dd></div>
+      <div><dt>What we record</dt><dd>Number of participants, task completion, time per task, confusing features, suggestions, willingness to use the platform, and what changed between rounds and why.</dd></div>
+    </dl>
+  </section>
+
   <section class="wrap band" aria-labelledby="final-title">
     <h2 id="final-title" class="sec-title">Final decision</h2>
-    <p class="lede-sm">We updated the probability after building and testing the prototype.</p>
+    <p class="lede-sm">We updated the probability after building the prototype. It has not yet been tested with users.</p>
     <dl class="kv">
       <div><dt>Initial probability</dt><dd>45%</dd></div>
       <div><dt>Final probability</dt><dd>50%</dd></div>
@@ -159,6 +184,35 @@
       <div><dt>Risks</dt><dd>Students staying in their own circles, low liquidity at specific times, and awkward cost splitting.</dd></div>
       <div><dt>Next 30 to 90 days</dt><dd>Run a pilot with 3 to 5 UNC students on off-campus rides during peak hours, then expand to a larger group.</dd></div>
     </dl>
+  </section>
+
+  <section class="wrap band" aria-labelledby="cash-title">
+    <h2 id="cash-title" class="sec-title">12-month cash-flow forecast</h2>
+    <p class="lede-sm">An illustrative budget for one year of a campus pilot. These are planning assumptions, not vendor quotes. Prices to confirm before any spending.</p>
+    <table class="data">
+      <thead><tr><th scope="col">Item</th><th scope="col">Assumption</th><th scope="col">12-month cost</th></tr></thead>
+      <tbody>
+        <tr><td>Website hosting</td><td>Netlify Personal plan, $9 a month</td><td>$108</td></tr>
+        <tr><td>Database and storage</td><td>Planning allowance, $10 a month</td><td>$120</td></tr>
+        <tr><td>Domain and maintenance</td><td>Domain name and small upkeep</td><td>$20</td></tr>
+        <tr><td>Marketing</td><td>Printed posters and social posts</td><td>$150</td></tr>
+        <tr><td>Miscellaneous</td><td>Contingency</td><td>$100</td></tr>
+        <tr><td><b>Total</b></td><td>Students pay nothing; no commissions; no payment processing; a campus department may sponsor part of this</td><td><b>$498</b></td></tr>
+      </tbody>
+    </table>
+    <h3 class="sec-sub">Client value</h3>
+    <p>Example: a $40 solo ride split three ways costs $13.33 per rider, a saving of $26.67 per rider. The full year’s budget ($498) equals the saving of about 19 riders on that trip. Value to measure in the pilot: transportation savings, trips made that would otherwise be skipped, and students connected who did not know each other.</p>
+    <p class="fine">Assumptions to test: how many trips the pilot fills per month, and whether a campus department will sponsor part of the cost. Neither is measured yet.</p>
+  </section>
+
+  <section class="wrap band" aria-labelledby="poster-title">
+    <h2 id="poster-title" class="sec-title">Marketing: draft poster copy</h2>
+    <p class="lede-sm">Draft copy for a printed poster or social post. Not yet designed or printed.</p>
+    <div class="quote">
+      <p><b>Heading to the airport? Find who’s going.</b></p>
+      <p>Post a trip, see who is leaving at the same time, and split the fare with 2 to 4 UNC students. unc.edu email required.</p>
+      <p>Ride Share · rideshareunc.netlify.app</p>
+    </div>
   </section>
 
 </main>
